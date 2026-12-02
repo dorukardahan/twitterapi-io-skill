@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.33
+
+- Verify 76 active endpoints, required parameters, query/body placement, method counts and all curl examples against live OpenAPI and MCP docs.
+- Companion MCP patches critical cross-spawn 7.0.6 to 7.1.2; npm-bundled development dependency audit findings remain.
+
 ## 3.8.32
 
 - Verify all 76 active endpoints, required parameters, query/body placement, category counts, and 76 curl examples against live OpenAPI and companion MCP docs.
