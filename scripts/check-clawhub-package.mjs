@@ -17,7 +17,7 @@ export function allowed(path) {
 export async function check(folder, cliRoot, slug = 'twitterapi-io', offline = false) {
   folder = resolve(folder); cliRoot = resolve(cliRoot);
   const pkg = JSON.parse(await readFile(join(cliRoot, 'package.json'), 'utf8'));
-  if (pkg.name !== 'clawhub' || pkg.version !== '0.25.1') throw Error('Unreviewed CLI version; review packer and re-run tests.');
+  if (pkg.name !== 'clawhub' || pkg.version !== '0.28.0') throw Error('Unreviewed CLI version; review packer and re-run tests.');
   const { prepareSkillFilesForPublish } = await import(pathToFileURL(join(cliRoot, 'dist/cli/commands/publish.js')));
   const { hashSkillFiles } = await import(pathToFileURL(join(cliRoot, 'dist/skills.js')));
   const files = await prepareSkillFilesForPublish(folder);
