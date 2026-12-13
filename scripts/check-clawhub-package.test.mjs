@@ -4,7 +4,21 @@ import { mkdtemp, mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { allowed } from './check-clawhub-package.mjs';
+import { allowed, check } from './check-clawhub-package.mjs';
+
+test('offline release check accepts the locked CLI and rejects unreviewed versions', async () => {
+  const root = process.env.CLAWHUB_CLI_ROOT;
+  assert.ok(root, 'CLAWHUB_CLI_ROOT required');
+  const dir = await mkdtemp(join(tmpdir(), 'clawhub-gate-'));
+  await writeFile(join(dir, 'SKILL.md'), 'Synthetic skill fixture');
+  const result = await check(dir, root, 'fixture', true);
+  assert.equal(result.cliVersion, '0.28.0');
+  assert.equal(result.dryRun.fileCount, 1);
+  assert.ok(result.dryRun.fingerprint);
+  const wrong = await mkdtemp(join(tmpdir(), 'clawhub-version-'));
+  await writeFile(join(wrong, 'package.json'), JSON.stringify({ name: 'clawhub', version: '0.28.1' }));
+  await assert.rejects(check(dir, wrong, 'fixture', true), /Unreviewed CLI version/);
+});
 
 test('manifest gate rejects workspace/credential/binary/path traversal files', () => {
   for (const p of ['MEMORY.md', 'memory/daily.md', '.env', 'references/.env', 'references/USER.md',

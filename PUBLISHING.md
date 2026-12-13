@@ -13,7 +13,7 @@ GitHub Actions workflow. The old `release-clawhub.mjs --publish` path is disable
 
 The exact file allowlist is `scripts/security/release-policy.json`. Existing
 ClawHub packer validation and `.clawhubignore` remain in force. The reviewed CLI
-is pinned to 0.25.1 with an npm lockfile. Upload credentials belong only to the
+is pinned to 0.28.0 with an npm lockfile. Upload credentials belong only to the
 protected environment, not the ordinary agent process. No old tags are republished.
 
 See `scripts/security/README.md` for threat model and limitations.
