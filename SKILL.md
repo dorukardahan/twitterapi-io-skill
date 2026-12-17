@@ -1,13 +1,13 @@
 ---
 name: twitterapi-io
-description: Interact with Twitter/X via TwitterAPI.io — search tweets, get user info, post tweets, like, retweet, follow, send DMs, and more. Covers all 76 active endpoints. Use when the user wants to read or write Twitter data.
+description: Interact with Twitter/X via TwitterAPI.io — search tweets, get user info, manage lists, and configure webhooks. Covers all 42 active endpoints. Use when the user wants to read or write Twitter data.
 metadata:
-  version: 3.8.33
-  updated: "2026-12-02"
+  version: 3.8.34
+  updated: "2026-12-17"
   author: dorukardahan
 ---
 
-# TwitterAPI.io skill v3.8.33
+# TwitterAPI.io skill v3.8.34
 
 Access Twitter/X data and perform actions via [TwitterAPI.io](https://twitterapi.io) REST API.
 Use TwitterAPI.io REST API for read, write, webhook, and stream operations.
@@ -29,7 +29,7 @@ Do not use write, login, cookie, proxy, private-data, DM, follow, like, retweet,
    - macOS Keychain: `security add-generic-password -a "$USER" -s twitterapi-io -w`
    - Linux (libsecret): `secret-tool store --label="TwitterAPI.io" service twitterapi-io`
    - Fallback: a file only you can read, `${XDG_CONFIG_HOME:-$HOME/.config}/twitterapi-io/api_key` (mode `0600`)
-3. For write actions, you also need `login_cookies` from v2 login + residential `proxy`.
+3. List membership writes require `auth_session` and a proxy; the current OpenAPI no longer documents the login flow.
 
 Base URL: `https://api.twitterapi.io`
 Auth header: `X-API-Key: $TWITTERAPI_IO_KEY` (all requests)
@@ -84,16 +84,9 @@ Note: If the API returns 0 or 1 item, you are still charged the minimum (15 cred
 
 ## API Notes
 
-OpenAPI now also exposes several legacy auth/write paths alongside V2 endpoints. Prefer V2 where available.
-V3 endpoints were taken offline by TwitterAPI.io in March 2026. Use V2 for write operations. For mission-critical tweet posting, consider Twitter's official API.
+The OpenAPI fetched on 2026-12-17 lists 42 active endpoints: 35 GET and 7 write operations, including 8 `/oapi/` endpoints (3 GET + 5 write). It no longer lists 34 previously documented account-action, login, media, profile, community-write and DM paths. This is a documentation withdrawal, not proof of runtime removal. V3 remains excluded.
 
-### Login cookie field naming
-
-The current OpenAPI uses `login_cookies` (plural) consistently:
-- `user_login_v2` **response** includes `login_cookies`, `status`, and `message`.
-- V2 **action** request bodies expect `login_cookies` (plural).
-
-Use the returned `login_cookies` value in action requests. DM history takes `login_cookies` in the query.
+List membership operations still require `auth_session` in the body. Public read and `/oapi/` endpoints use the API key.
 
 ---
 
@@ -210,10 +203,10 @@ if dtr and len(text) <= 280:
 
 For detailed endpoint documentation with curl examples, consult the reference files:
 
-- For READ endpoint documentation (36 GET endpoints total; 33 non-webhook entries in `references/read-endpoints.md`), consult `references/read-endpoints.md`
-- For WRITE endpoint documentation (40 POST/PATCH/PUT/DELETE endpoints total; 35 non-webhook entries in `references/write-endpoints.md`), consult `references/write-endpoints.md`
+- For READ endpoint documentation (35 GET endpoints total; 32 non-webhook entries in `references/read-endpoints.md`), consult `references/read-endpoints.md`
+- For WRITE endpoint documentation (7 POST/PATCH/PUT/DELETE endpoints total; 2 non-webhook entries in `references/write-endpoints.md`), consult `references/write-endpoints.md`
 - For Webhook and Stream endpoint documentation (8 `/oapi/` endpoints: 3 GET + 5 write), consult `references/webhook-stream-endpoints.md`
-- For the complete endpoint index table (all 76 active endpoints), consult `references/endpoint-index.md`
+- For the complete endpoint index table (all 42 active endpoints), consult `references/endpoint-index.md`
 
 ---
 
@@ -307,8 +300,6 @@ Pass `cursor=NEXT_CURSOR` to get next page. First page: omit cursor or `cursor="
 | Error | Cause | Fix |
 |-------|-------|-----|
 | Invalid API key | Wrong or missing `X-API-Key` header | Check key in dashboard |
-| Invalid login_cookie | Expired or faulty cookie | Re-login via `user_login_v2` with valid `totp_secret` |
-| 400 on v2 actions | Faulty cookie from login without proper `totp_secret` | Re-login with the base32 TOTP seed (not a 6-digit code) |
 | Proxy error | Bad proxy format or dead proxy | Format: `http://user:pass@host:port`, use residential |
 | Rate limited | Exceeded QPS for your balance tier | Back off, add balance for higher QPS |
 | Account suspended | Twitter account banned | Use different account |
@@ -317,24 +308,6 @@ Pass `cursor=NEXT_CURSOR` to get next page. First page: omit cursor or `cursor="
 ---
 
 ## Common workflows
-
-### Get user ID from username (needed for follow, DM)
-1. `GET /twitter/user/info?userName=TARGET` -> extract `data.id`
-2. Use that numeric ID in follow/DM calls
-Note: `get_user_mentions` accepts `userName` directly -- no ID lookup needed.
-
-### Post tweet with image
-1. Upload: `POST /twitter/upload_media_v2` -> get `media_id`
-2. Tweet: `POST /twitter/create_tweet_v2` with `media_ids: ["media_id"]`
-
-### Reply to a tweet
-`POST /twitter/create_tweet_v2` with `tweet_text` + `reply_to_tweet_id`
-
-### Quote tweet
-`POST /twitter/create_tweet_v2` with `tweet_text` + `attachment_url` (full tweet URL)
-
-### Post to community
-`POST /twitter/create_tweet_v2` with `tweet_text` + `community_id`
 
 ### Monitor accounts for new tweets (cheapest method)
 Use Stream endpoints instead of polling `/twitter/user/last_tweets`:
@@ -357,9 +330,7 @@ Also available: `twitterapi-docs` MCP server for querying this documentation pro
 
 ## Important notes
 
-- **Most read endpoints** need only the API key; DM history also requires `login_cookies` in the query.
-- **V2 account actions** need `login_cookies` from v2 login + residential proxy. Login itself uses account credentials; legacy actions use `auth_session`, and `/oapi/` mutations use the API key.
-- **V3 endpoints are offline.** Prefer V2; the active legacy auth/write paths are also documented in `references/write-endpoints.md`.
-- **2FA strongly recommended** -- `totp_secret` is optional; when provided, use the base32 seed shown by X, not a 6-digit code. No exact 16-character length is specified by the OpenAPI.
-- **Proxy mandatory** for Twitter account login/actions. Use high-quality residential proxies. `/oapi/` mutations do not take a proxy.
-- **Credits never expire** once recharged. Bonus credits valid 30 days.
+- Public read endpoints and `/oapi/` operations use the API key.
+- List member mutations require `auth_session` and `proxy`; the login flow is not in the current spec.
+- V3 endpoints remain offline and excluded.
+- Do not infer runtime support for paths absent from the current OpenAPI.
