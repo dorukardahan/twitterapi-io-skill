@@ -1,5 +1,7 @@
 # READ Endpoints (32 GET endpoints, mostly API key only)
 
+> Historical reference only. TwitterAPI.io permanently shut down on December 19, 2026. Do not run these examples.
+
 ## Tweet Endpoints
 
 **Advanced Search** `GET /twitter/tweet/advanced_search`

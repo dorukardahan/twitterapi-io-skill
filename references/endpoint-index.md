@@ -1,7 +1,9 @@
-# Endpoint Index (42 active endpoints)
+# Endpoint Index (42 archived endpoints)
+
+> Historical reference only. TwitterAPI.io permanently shut down on December 19, 2026. Do not run these examples.
 
 Note: OpenAPI spec contains 43 total paths. Excluded from this skill: 1 non-Twitter (`/plants`).
-Counting by HTTP method from the live OpenAPI: 35 GET endpoints, 7 POST/PATCH/PUT/DELETE endpoints, plus 8 `/oapi/` webhook/stream endpoints (3 GET + 5 write). The READ and WRITE tables below keep `/oapi/` grouped under WEBHOOK + STREAM, so they list the 32 non-webhook GET endpoints and 2 non-webhook write endpoints separately.
+Counting by HTTP method from the archived OpenAPI: 35 GET endpoints, 7 POST/PATCH/PUT/DELETE endpoints, plus 8 `/oapi/` webhook/stream endpoints (3 GET + 5 write). The READ and WRITE tables below keep `/oapi/` grouped under WEBHOOK + STREAM, so they list the 32 non-webhook GET endpoints and 2 non-webhook write endpoints separately.
 
 ## READ (35 GET endpoints total; 32 non-webhook rows below)
 | # | Method | Path | Category |

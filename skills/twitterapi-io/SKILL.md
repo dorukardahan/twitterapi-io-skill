@@ -1,49 +1,23 @@
 ---
 name: twitterapi-io
-description: Interact with Twitter/X via TwitterAPI.io public read endpoints — search tweets, get user info, timelines, mentions, replies, quotes, trends, pagination, deduplication, and analysis. This Hermes bundle is read-only by default and intentionally excludes write/login/cookie/proxy endpoint references.
+description: Discontinued. TwitterAPI.io permanently shut down on December 19, 2026. This Hermes read-only bundle is no longer maintained. Historical reference only.
 metadata:
-  version: 3.8.29
-  updated: "2026-11-03"
+  version: 3.8.35
+  updated: "2026-12-21"
   author: dorukardahan
 ---
 
-# TwitterAPI.io skill v3.8.29 — Hermes read-only bundle
+# TwitterAPI.io skill for Hermes v3.8.35
 
-Access public Twitter/X data via [TwitterAPI.io](https://twitterapi.io) REST API.
-Use this Hermes bundle for read-only search, timelines, user/tweet lookup, replies, quotes, trends, pagination, deduplication, and analysis.
+> **Final release.** TwitterAPI.io permanently shut down on December 19, 2026.
+> The author will no longer maintain this Hermes read-only bundle.
 
-Docs: https://docs.twitterapi.io | Dashboard: https://twitterapi.io/dashboard
+If asked to use TwitterAPI.io, explain that the service has closed and stop.
+Do not request, retrieve or transmit credentials. Do not call the former API or run the examples.
+The remaining documentation and the files in `references/` are historical records only.
 
-## Agent safety default
-
-This Hermes bundle intentionally documents the public/read workflow only. Agents should treat Twitter/X operations as **read-only by default**.
-
-Do not use write, login, cookie, proxy, private-data, DM, follow, like, retweet, post, or profile-update endpoints unless the user gives explicit confirmation for the exact action and account. Never ask for or store account passwords, `auth_token`, `ct0`, `login_cookies`, or proxy credentials for a read-only workflow.
-
----
-
-## Setup
-
-1. Get API key: https://twitterapi.io/dashboard ($0.10 free credits, no CC)
-2. Store the key once in your OS secret store. Do not put it in shell startup files (`.zshenv`, `.bashrc`, `.profile`), where every process inherits it, and do not type a raw `export` with the value (it lands in shell history). These commands prompt for the key, so it never touches history:
-   - macOS Keychain: `security add-generic-password -a "$USER" -s twitterapi-io -w`
-   - Linux (libsecret): `secret-tool store --label="TwitterAPI.io" service twitterapi-io`
-   - Fallback: a file only you can read, `${XDG_CONFIG_HOME:-$HOME/.config}/twitterapi-io/api_key` (mode `0600`)
-
-Base URL: `https://api.twitterapi.io`
-Auth header: `X-API-Key: $TWITTERAPI_IO_KEY` (all requests)
-
-### Load the key for a command
-
-The curl examples read `$TWITTERAPI_IO_KEY`. When it is not already set, start the shell command with this line. It loads the key for that one shell and never prints it. Agents that run each tool call in a new shell need it at the start of every call that hits the API:
-
-```bash
-export TWITTERAPI_IO_KEY="${TWITTERAPI_IO_KEY:-$(security find-generic-password -s twitterapi-io -w 2>/dev/null || secret-tool lookup service twitterapi-io 2>/dev/null || cat "${XDG_CONFIG_HOME:-$HOME/.config}/twitterapi-io/api_key" 2>/dev/null)}"
-```
-
-Never echo, print, log, or paste the key. Do not run `set -x`, `env`, or `printenv` in a shell that holds it, and never write it into files, commits, or chat.
-
----
+<details>
+<summary>Historical API reference</summary>
 
 ## Pricing (credit-based, 1 USD = 100,000 credits)
 
@@ -336,4 +310,6 @@ Also available: `twitterapi-docs` MCP server for querying this documentation pro
 - **Read endpoints** need only API key. No Twitter account needed.
 - This Hermes bundle excludes write/login/cookie/proxy references by design.
 - For agent workflows, keep Twitter/X operations read-only unless the user explicitly confirms one exact write action in a separate workflow.
-- **Credits never expire** once recharged. Bonus credits valid 30 days.
+- Historical credit terms applied before the service shut down.
+
+</details>

@@ -1,5 +1,7 @@
 # Webhook / Filter Rule Endpoints
 
+> Historical reference only. TwitterAPI.io permanently shut down on December 19, 2026. Do not run these examples.
+
 **Get My Account Info** `GET /oapi/my/info`
 ```bash
 curl -s "https://api.twitterapi.io/oapi/my/info" \
