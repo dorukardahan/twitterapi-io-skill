@@ -1,6 +1,8 @@
 # WRITE Endpoints (2 non-webhook endpoints)
 
-Only the list member operations below remain in the current OpenAPI. The 5 `/oapi/` write endpoints are documented in `webhook-stream-endpoints.md`. Former account-action and login paths are no longer listed; their runtime availability is unverified.
+> Historical reference only. TwitterAPI.io permanently shut down on December 19, 2026. Do not run these examples.
+
+Only the list member operations below appeared in the last OpenAPI snapshot for this category. The 5 `/oapi/` write endpoints are documented in `webhook-stream-endpoints.md`. Former account-action and login paths are no longer listed; their runtime availability is unverified.
 
 ## List Actions
 

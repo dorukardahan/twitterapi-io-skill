@@ -1,5 +1,7 @@
 # Public Read Endpoint Index (32 API-key-only endpoints)
 
+> Historical reference only. TwitterAPI.io permanently shut down on December 19, 2026. Do not run these examples.
+
 This bundled Hermes reference intentionally lists only public/API-key read endpoints. It excludes write/action endpoints, webhook mutations, login/cookie/proxy flows, and cookie-based DM history so agent installs remain read-only by default.
 
 For complete all-endpoints documentation, use the repository root `references/` files for manual/non-agent review.

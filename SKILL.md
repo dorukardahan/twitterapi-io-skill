@@ -1,50 +1,23 @@
 ---
 name: twitterapi-io
-description: Interact with Twitter/X via TwitterAPI.io — search tweets, get user info, manage lists, and configure webhooks. Covers all 42 active endpoints. Use when the user wants to read or write Twitter data.
+description: Discontinued. TwitterAPI.io permanently shut down on December 19, 2026. This skill is no longer maintained. Historical reference only.
 metadata:
-  version: 3.8.34
-  updated: "2026-12-17"
+  version: 3.8.35
+  updated: "2026-12-21"
   author: dorukardahan
 ---
 
-# TwitterAPI.io skill v3.8.34
+# TwitterAPI.io skill v3.8.35
 
-Access Twitter/X data and perform actions via [TwitterAPI.io](https://twitterapi.io) REST API.
-Use TwitterAPI.io REST API for read, write, webhook, and stream operations.
+> **Final release.** TwitterAPI.io permanently shut down on December 19, 2026.
+> The author will no longer maintain this skill.
 
-Docs: https://docs.twitterapi.io | Dashboard: https://twitterapi.io/dashboard
+If asked to use TwitterAPI.io, explain that the service has closed and stop.
+Do not request, retrieve or transmit credentials. Do not call the former API or run the examples.
+The remaining documentation and the files in `references/` are historical records only.
 
-## Agent safety default
-
-This skill documents both read and write endpoints, but agents should treat Twitter/X operations as **read-only by default**. Use public/read endpoints for search, timelines, user/tweet lookup, replies, quotes, trends, pagination, deduplication, and analysis.
-
-Do not use write, login, cookie, proxy, private-data, DM, follow, like, retweet, post, or profile-update endpoints unless the user gives explicit confirmation for the exact action and account. Never ask for or store account passwords, `auth_token`, `ct0`, `login_cookies`, or proxy credentials for a read-only workflow.
-
----
-
-## Setup
-
-1. Get API key: https://twitterapi.io/dashboard ($0.10 free credits, no CC)
-2. Store the key once in your OS secret store. Do not put it in shell startup files (`.zshenv`, `.bashrc`, `.profile`), where every process inherits it, and do not type a raw `export` with the value (it lands in shell history). These commands prompt for the key, so it never touches history:
-   - macOS Keychain: `security add-generic-password -a "$USER" -s twitterapi-io -w`
-   - Linux (libsecret): `secret-tool store --label="TwitterAPI.io" service twitterapi-io`
-   - Fallback: a file only you can read, `${XDG_CONFIG_HOME:-$HOME/.config}/twitterapi-io/api_key` (mode `0600`)
-3. List membership writes require `auth_session` and a proxy; the current OpenAPI no longer documents the login flow.
-
-Base URL: `https://api.twitterapi.io`
-Auth header: `X-API-Key: $TWITTERAPI_IO_KEY` (all requests)
-
-### Load the key for a command
-
-The curl examples read `$TWITTERAPI_IO_KEY`. When it is not already set, start the shell command with this line. It loads the key for that one shell and never prints it. Agents that run each tool call in a new shell need it at the start of every call that hits the API:
-
-```bash
-export TWITTERAPI_IO_KEY="${TWITTERAPI_IO_KEY:-$(security find-generic-password -s twitterapi-io -w 2>/dev/null || secret-tool lookup service twitterapi-io 2>/dev/null || cat "${XDG_CONFIG_HOME:-$HOME/.config}/twitterapi-io/api_key" 2>/dev/null)}"
-```
-
-Never echo, print, log, or paste the key. Do not run `set -x`, `env`, or `printenv` in a shell that holds it, and never write it into files, commits, or chat.
-
----
+<details>
+<summary>Historical API reference</summary>
 
 ## Pricing (credit-based, 1 USD = 100,000 credits)
 
@@ -84,7 +57,7 @@ Note: If the API returns 0 or 1 item, you are still charged the minimum (15 cred
 
 ## API Notes
 
-The OpenAPI fetched on 2026-12-17 lists 42 active endpoints: 35 GET and 7 write operations, including 8 `/oapi/` endpoints (3 GET + 5 write). It no longer lists 34 previously documented account-action, login, media, profile, community-write and DM paths. This is a documentation withdrawal, not proof of runtime removal. V3 remains excluded.
+The OpenAPI snapshot from 2026-12-17 listed 42 endpoints: 35 GET and 7 write operations, including 8 `/oapi/` endpoints (3 GET + 5 write). It no longer lists 34 previously documented account-action, login, media, profile, community-write and DM paths. This is a documentation withdrawal, not proof of runtime removal. V3 remains excluded.
 
 List membership operations still require `auth_session` in the body. Public read and `/oapi/` endpoints use the API key.
 
@@ -206,7 +179,7 @@ For detailed endpoint documentation with curl examples, consult the reference fi
 - For READ endpoint documentation (35 GET endpoints total; 32 non-webhook entries in `references/read-endpoints.md`), consult `references/read-endpoints.md`
 - For WRITE endpoint documentation (7 POST/PATCH/PUT/DELETE endpoints total; 2 non-webhook entries in `references/write-endpoints.md`), consult `references/write-endpoints.md`
 - For Webhook and Stream endpoint documentation (8 `/oapi/` endpoints: 3 GET + 5 write), consult `references/webhook-stream-endpoints.md`
-- For the complete endpoint index table (all 42 active endpoints), consult `references/endpoint-index.md`
+- For the complete endpoint index table (all 42 archived endpoints), consult `references/endpoint-index.md`
 
 ---
 
@@ -331,6 +304,8 @@ Also available: `twitterapi-docs` MCP server for querying this documentation pro
 ## Important notes
 
 - Public read endpoints and `/oapi/` operations use the API key.
-- List member mutations require `auth_session` and `proxy`; the login flow is not in the current spec.
+- List member mutations require `auth_session` and `proxy`; the login flow is not in the archived spec.
 - V3 endpoints remain offline and excluded.
-- Do not infer runtime support for paths absent from the current OpenAPI.
+- Do not infer runtime support for paths absent from the archived OpenAPI.
+
+</details>
